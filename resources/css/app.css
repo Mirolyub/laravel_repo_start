@@ -1,9 +1,134 @@
-@import 'tailwindcss';
+@import './tokens.css';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+/* ------------------------------------------------------------
+   Локальные шрифты (WOFF2 с кириллицей, font-display: swap).
+   Файлы положить в /resources/fonts/, собираются Vite.
+   ------------------------------------------------------------ */
+@font-face {
+    font-family: 'Inter';
+    src: url('/resources/fonts/Inter-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Inter';
+    src: url('/resources/fonts/Inter-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Inter';
+    src: url('/resources/fonts/Inter-SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Manrope';
+    src: url('/resources/fonts/Manrope-SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Manrope';
+    src: url('/resources/fonts/Manrope-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ------------------------------------------------------------
+   Базовые стили
+   ------------------------------------------------------------ */
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+        -webkit-tap-highlight-color: transparent;
+    }
+    body {
+        @apply bg-bg text-ink font-sans antialiased;
+        min-height: 100dvh;
+    }
+    h1, h2, h3, h4, h5, h6 {
+        @apply font-display font-semibold tracking-tight;
+    }
+    /* iOS: не давать Safari зумить поля ввода */
+    input, select, textarea {
+        font-size: 16px;
+    }
+    @media (min-width: 768px) {
+        input, select, textarea { font-size: inherit; }
+    }
+    /* Единый фокус */
+    :focus-visible {
+        outline: 2px solid rgb(var(--c-accent));
+        outline-offset: 2px;
+    }
+    /* Убрать спиннеры у числовых полей */
+    input[type='number']::-webkit-outer-spin-button,
+    input[type='number']::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+    /* Числовые метрики — моноширинные */
+    .num { font-variant-numeric: tabular-nums; }
+}
+
+/* ------------------------------------------------------------
+   Утилитарные классы
+   ------------------------------------------------------------ */
+@layer components {
+    .container-landing { @apply mx-auto w-full max-w-landing px-4 sm:px-6 lg:px-8; }
+    .container-cabinet { @apply mx-auto w-full max-w-cabinet px-4 sm:px-6 lg:px-8; }
+
+    .card { @apply bg-surface rounded-card border border-border shadow-card; }
+    .card-hover { @apply transition-shadow duration-150 hover:shadow-pop; }
+
+    .link { @apply text-accent hover:underline underline-offset-2; }
+
+    .scrollbar-thin {
+        scrollbar-width: thin;
+        scrollbar-color: rgb(var(--c-border)) transparent;
+    }
+    .scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+        background: rgb(var(--c-border));
+        border-radius: 999px;
+    }
+
+    .safe-bottom { padding-bottom: calc(1rem + var(--sa-bottom)); }
+    .safe-top    { padding-top:    calc(0px  + var(--sa-top)); }
+
+    /* Скелетоны */
+    .skeleton {
+        @apply relative overflow-hidden bg-neutral-bg rounded-field;
+    }
+    .skeleton::after {
+        content: '';
+        @apply absolute inset-0;
+        background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.6), transparent);
+        animation: shimmer 1.4s infinite;
+    }
+    @keyframes shimmer {
+        0%   { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+    }
+
+    /* Мягкое появление секций лендинга */
+    .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out);
+    }
+    .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }

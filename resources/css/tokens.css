@@ -1,0 +1,57 @@
+/* ============================================================
+   RepoHelp — Design Tokens (из ТЗ, раздел «Стартовые параметры»)
+   Все цвета в RGB-каналах, чтобы работать с <alpha-value>.
+   ============================================================ */
+
+:root {
+    /* --- Палитра (light theme) --- */
+    --c-primary:     31 42 68;       /* #1F2A44 */
+    --c-accent:      47 91 234;      /* #2F5BEA */
+    --c-bg:          245 247 250;    /* #F5F7FA */
+    --c-surface:     255 255 255;    /* #FFFFFF */
+    --c-border:      227 231 239;    /* #E3E7EF */
+    --c-ink:         31 42 68;       /* основной текст */
+    --c-muted:       91 100 119;     /* вторичный текст */
+
+    --c-success:     20 108 67;
+    --c-success-bg:  231 245 238;
+    --c-warning:     138 83 0;
+    --c-warning-bg:  255 244 220;
+    --c-danger:      179 38 30;
+    --c-danger-bg:   253 236 234;
+    --c-info:        29 78 216;
+    --c-info-bg:     232 239 254;
+    --c-neutral:     71 80 103;
+    --c-neutral-bg:  238 240 244;
+
+    /* --- Тени / переходы --- */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --dur-fast: 150ms;
+    --dur-med:  200ms;
+    --dur-slow: 250ms;
+
+    /* --- Радиусы и отступы (справочно, используются в Tailwind) --- */
+    --r-field: 10px;
+    --r-card: 16px;
+
+    /* --- Safe area (iOS) --- */
+    --sa-top: env(safe-area-inset-top, 0px);
+    --sa-bottom: env(safe-area-inset-bottom, 0px);
+    --sa-left: env(safe-area-inset-left, 0px);
+    --sa-right: env(safe-area-inset-right, 0px);
+}
+
+/* Уважение prefers-reduced-motion (см. ТЗ, доступность) */
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --dur-fast: 0ms;
+        --dur-med:  0ms;
+        --dur-slow: 0ms;
+    }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

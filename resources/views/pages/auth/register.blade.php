@@ -1,44 +1,28 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Регистрация — RepoHelp</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body class="min-h-screen flex items-center justify-center bg-gray-50">
-    <div class="w-full max-w-md p-8 bg-white rounded-xl shadow">
-        <h1 class="text-2xl font-semibold mb-6">Регистрация</h1>
-        @if ($errors->any())
-            <div class="mb-4 p-3 bg-red-50 text-red-700 rounded">
-                @foreach ($errors->all() as $error)<div>{{ $error }}</div>@endforeach
-            </div>
-        @endif
-        <form method="POST" action="{{ route('register.store') }}" class="space-y-4">
-            @csrf
-            <div>
-                <label class="block text-sm font-medium mb-1">Имя</label>
-                <input type="text" name="name" value="{{ old('name') }}" required autofocus
-                       class="w-full px-3 py-2 border rounded-lg">
-            </div>
-            <div>
-                <label class="block text-sm font-medium mb-1">Email</label>
-                <input type="email" name="email" value="{{ old('email') }}" required
-                       class="w-full px-3 py-2 border rounded-lg">
-            </div>
-            <div>
-                <label class="block text-sm font-medium mb-1">Пароль</label>
-                <input type="password" name="password" required class="w-full px-3 py-2 border rounded-lg">
-            </div>
-            <div>
-                <label class="block text-sm font-medium mb-1">Повторите пароль</label>
-                <input type="password" name="password_confirmation" required class="w-full px-3 py-2 border rounded-lg">
-            </div>
-            <button type="submit" class="w-full py-2 bg-blue-600 text-white rounded-lg">Зарегистрироваться</button>
-        </form>
-        <div class="mt-4 text-sm">
-            <a href="{{ route('login') }}" class="text-blue-600">Уже есть аккаунт? Войти</a>
-        </div>
-    </div>
-</body>
-</html>
+@extends('layouts.auth')
+@section('title', 'Регистрация — RepoHelp')
+
+@section('content')
+<div class="card p-6 sm:p-8">
+    <h1 class="text-2xl font-display font-semibold mb-1">Регистрация</h1>
+    <p class="text-sm text-muted mb-6">Создайте аккаунт для доступа к кабинету</p>
+
+    @if($errors->any())
+        <div class="bg-danger-bg text-danger text-sm rounded-field p-3 mb-4">{{ $errors->first() }}</div>
+    @endif
+
+    <form method="POST" action="{{ url('/register') }}" class="space-y-4">
+        @csrf
+        <x-ui.input name="name" label="Имя" required autofocus />
+        <x-ui.input name="email" type="email" label="Email" required />
+        <x-ui.input name="password" type="password" label="Пароль" required
+                    hint="Не менее 10 символов" autocomplete="new-password" />
+        <x-ui.input name="password_confirmation" type="password" label="Повторите пароль" required
+                    autocomplete="new-password" />
+        <button type="submit" class="btn btn-primary w-full">Создать аккаунт</button>
+    </form>
+
+    <p class="text-sm text-muted text-center mt-6">
+        Уже есть аккаунт? <a href="{{ route('login') }}" class="link">Войти</a>
+    </p>
+</div>
+@endsection
